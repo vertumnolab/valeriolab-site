@@ -1,0 +1,270 @@
+/* ---------- Fonts (self-hosted, v3.8) ----------
+   Headings + brand name: Antic Didone (regular only — no bold exists, so
+   font-weight stays 400 and font-synthesis is off to stop a fake-bold).
+   Antic Didone has no \u010d etc.; build.py swaps those letters for their plain
+   base letter in headings (see didone() in build.py). Body: Inter.
+   Files live in fonts/. No Google Fonts requests are made. */
+@font-face{font-family:'Antic Didone';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/antic-didone-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/inter-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/inter-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/inter-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/inter-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/inter-latin-ext-600-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/inter-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+html{font-synthesis:none;}
+
+:root{
+  --bg:#ffffff;
+  --text:#111111;
+  --muted:#5a5a5a;
+  --border:#dcdcdc;
+  --accent:#b5482a;
+  --tile-bg:#f4f2ef;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+/* ---------- Grain ----------
+   Film-grain overlay — fixed, full-viewport, non-interactive.
+   Fine monochrome noise (feTurbulence fractalNoise, desaturated), tiled small,
+   via multiply so it reads as texture. Purely decorative: no effect on
+   layout, content, or no-JS/no-CSS fallback.
+   Back to the original subtle pass (0.05 / 2 octaves) after a heavier trial. */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:999;
+  pointer-events:none;
+  opacity:0.05;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+
+/* ---------- Background: medusa ----------
+   v3.7: replaces the wind-turbine texture. A hand-drawn jellyfish line
+   drawing (user supplied), black linework on white, so the page is back on
+   a white ground (--bg:#ffffff) and the drawing is laid over it with
+   mix-blend-mode:multiply — white drops out, only the lines show.
+   Fixed, full-viewport, behind all content (z-index:-1). The drawing is
+   portrait, so it is fitted with background-size:contain (whole animal
+   always visible) rather than cover (which would crop it hard on a wide
+   desktop window). Source image: medusa-texture.png (cropped to the
+   linework). To adjust: opacity (strength), background-position (where
+   it sits), background-size (scale). Purely decorative: pointer-events:none. */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:url("medusa-texture.png");
+  background-size:contain;
+  background-position:center center;
+  background-repeat:no-repeat;
+  opacity:0.30;
+  mix-blend-mode:multiply;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.serif{
+  font-family:'Antic Didone','Didot','Bodoni 72',Georgia,serif;
+  font-weight:400;
+  letter-spacing:-0.01em;
+}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;max-width:100%;}
+
+/* ---------- Header ----------
+   Transparent — shows the same body background (color + medusa drawing)
+   as the rest of the page rather than its own panel color, so there's no
+   seam between header and content. (Previously a translucent white +
+   blur "frosted glass" panel, from the light-theme design; dropped when
+   the page went full black since a flat panel color couldn't match both
+   the flat --bg and the texture-multiplied body tone underneath it.) */
+header{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;
+  background:transparent;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand svg{width:34px;height:34px;flex-shrink:0;}
+.brand-name{font-family:'Antic Didone','Didot','Bodoni 72',Georgia,serif;font-size:30px;line-height:1.1;letter-spacing:0.02em;text-transform:uppercase;font-weight:400;}
+.brand-name small{display:block;font-family:'Inter';font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:14.4px;line-height:1.3;margin-top:5px;}
+@media (max-width:680px){.brand-name{font-size:20px;}.brand-name small{font-size:13px;}.brand svg{width:28px;height:28px;}}
+
+/* Native <details>/<summary> dropdown — works with zero JavaScript */
+details.menu{position:relative;}
+details.menu summary{
+  list-style:none;
+  background:none;border:1px solid var(--border);border-radius:20px;
+  padding:8px 16px;font-family:'Inter';font-size:13px;letter-spacing:0.03em;
+  text-transform:uppercase;cursor:pointer;color:var(--text);
+  display:flex;align-items:center;gap:8px;
+  user-select:none;
+}
+details.menu summary::-webkit-details-marker{display:none;}
+details.menu summary:hover{border-color:var(--text);}
+details.menu summary .chev{transition:transform .2s ease;font-size:10px;}
+details.menu[open] summary .chev{transform:rotate(180deg);}
+.dropdown{
+  position:absolute;right:0;top:calc(100% + 10px);
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;
+  min-width:200px;padding:8px;
+  box-shadow:0 12px 32px rgba(0,0,0,0.12);
+}
+.dropdown a{
+  display:block;padding:10px 12px;border-radius:6px;font-size:14px;
+}
+.dropdown a:hover{background:var(--tile-bg);}
+.dropdown a[aria-current="page"]{color:var(--accent);}
+.dropdown .divider{height:1px;background:var(--border);margin:6px 4px;}
+.dropdown .cat-tag{
+  display:inline-block;font-size:10px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.06em;padding:6px 12px 2px;
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:96px 28px 64px;
+  max-width:900px;margin:0 auto;
+}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:0;line-height:1.05;}
+
+/* ---------- Section heading ---------- */
+.section-head{
+  max-width:900px;margin:0 auto;padding:0 28px;
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding-top:28px;margin-top:16px;
+}
+.section-head h2{font-size:22px;margin:0;}
+.section-head .count{font-size:13px;color:var(--muted);}
+
+/* ---------- Grid ---------- */
+.grid{
+  max-width:900px;margin:0 auto;padding:28px 28px 100px;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:47px clamp(60px,21.33vw,192px);
+}
+@media (max-width:680px){.grid{grid-template-columns:1fr;}}
+
+.tile-image{
+  width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;
+  background:var(--tile-bg);margin-bottom:14px;
+}
+.tile-image svg{width:100%;height:100%;}
+.tile-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.tag{
+  font-size:10px;text-transform:uppercase;letter-spacing:0.06em;
+  background:var(--tile-bg);color:#111111;
+  padding:4px 10px;border-radius:20px;
+}
+.tag a{display:block;}
+.year{font-size:13px;color:var(--muted);}
+.tile h3{font-size:18px;margin:0 0 6px;}
+.tile p{font-size:14px;color:var(--muted);line-height:1.55;margin:0;}
+
+/* ---------- Simple pages (bio/contact/category) ---------- */
+.page{max-width:720px;margin:0 auto;padding:80px 28px 40px;}
+.page-eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:10px;}
+.page h1{font-size:clamp(30px,5vw,44px);margin:0 0 24px;}
+.page .lede{color:var(--muted);font-size:16px;max-width:560px;line-height:1.6;}
+.back-link{
+  display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);
+  margin-bottom:26px;
+}
+.back-link:hover{color:var(--text);}
+
+.bio-text p{font-size:16px;line-height:1.75;color:var(--text);margin:0 0 18px;}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;}
+.socials a{
+  border:1px solid var(--border);border-radius:20px;padding:9px 18px;
+  font-size:13px;text-transform:uppercase;letter-spacing:0.04em;
+}
+.socials a:hover{border-color:var(--text);}
+
+form.contact-form{margin-top:20px;display:flex;flex-direction:column;gap:16px;max-width:520px;}
+.field label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;}
+.field input,.field textarea{
+  width:100%;border:1px solid var(--border);border-radius:8px;
+  padding:12px 14px;font-family:'Inter';font-size:15px;color:var(--text);
+  background:var(--bg);
+}
+.field textarea{min-height:140px;resize:vertical;}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);}
+.submit-btn{
+  align-self:flex-start;background:var(--text);color:var(--bg);border:none;
+  border-radius:24px;padding:13px 28px;font-size:14px;letter-spacing:0.03em;
+  text-transform:uppercase;cursor:pointer;margin-top:6px;
+}
+.submit-btn:hover{background:var(--accent);}
+.contact-note{font-size:13px;color:var(--muted);margin-top:16px;}
+.direct-email{margin-top:20px;font-size:14px;}
+.direct-email a{border-bottom:1px solid var(--border);}
+
+.empty-state{color:var(--muted);font-size:15px;padding:20px 0;}
+
+footer{
+  border-top:1px solid var(--border);
+  padding:34px 28px;
+  display:flex;flex-wrap:wrap;gap:18px;
+  align-items:center;justify-content:space-between;
+  font-size:13px;color:var(--muted);
+  max-width:900px;margin:0 auto;
+}
+footer .foot-links{display:flex;gap:18px;flex-wrap:wrap;}
+footer a:hover{color:var(--text);}
+
+/* ---------- Homepage: only the project grid scrolls (v3.9) ----------
+   On desktop-sized windows (>=681px wide AND >=701px tall) the homepage is a
+   fixed-height layout: header, headline and "Selected Work" bar stay put and
+   only .grid-scroll (the tiles) scrolls, its scrollbar at the window edge.
+   Phones and short windows keep normal whole-page scrolling, since the fixed
+   top block would leave too little room for the tiles.
+   Markup: <div class="grid-scroll"><div class="grid">…</div></div> (build_index). */
+@media (min-width:681px) and (min-height:701px){
+  body:has(.grid-scroll){height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;}
+  body:has(.grid-scroll) header{flex-shrink:0;}
+  body:has(.grid-scroll) main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;}
+  body:has(.grid-scroll) .hero{flex-shrink:0;padding:40px 28px 28px;width:100%;}
+  body:has(.grid-scroll) .section-head{flex-shrink:0;width:100%;}
+  body:has(.grid-scroll) footer{flex-shrink:0;width:100%;padding:16px 28px;}
+  .grid-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c4c4c4 transparent;}
+}
+
+/* ---------- Reviews page (v3.14) ---------- */
+.review-group{margin:36px 0 0;}
+.reviews{margin:64px 0 0;padding-top:8px;border-top:1px solid var(--border);}
+.reviews h2,.awards h2{font-size:30px;margin:28px 0 6px;}
+.reviews-intro{margin:0;color:var(--muted);font-size:14px;}
+.review-group h3{font-size:22px;margin:0 0 4px;}
+.review-sub{font-size:13px;color:var(--muted);margin:0 0 8px;}
+.review{margin:18px 0 0;padding:0 0 0 18px;border-left:1px solid var(--border);}
+.review blockquote{margin:0;font-size:17px;line-height:1.6;}
+.review figcaption{margin-top:6px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
+.review figcaption a,.review-links a{color:inherit;text-decoration:none;border-bottom:1px solid var(--border);}
+.review figcaption a:hover,.review-links a:hover{border-bottom-color:var(--text);}
+.review-links{list-style:none;margin:14px 0 0;padding:0;font-size:15px;line-height:1.8;}
+
+/* ---------- Awards list on the Bio page (v3.15) ---------- */
+.awards{margin:52px 0 0;}
+.awards ul{list-style:none;margin:14px 0 0;padding:0;}
+.awards li{display:flex;justify-content:space-between;gap:24px;padding:11px 0;border-bottom:1px solid var(--border);font-size:15px;line-height:1.45;}
+.awards .aw-work{color:var(--muted);text-align:right;flex-shrink:0;}
+@media (max-width:680px){.awards li{flex-direction:column;gap:2px;}.awards .aw-work{text-align:left;}}
+
+.player{margin-top:40px;}
+.player h2{font-family:'Antic Didone',serif;font-weight:400;font-size:28px;margin:0 0 16px;}
+.player-btn{font:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:12px 22px;border:1px solid var(--text);border-radius:999px;background:var(--bg);color:var(--text);cursor:pointer;}
+.player-btn:hover{background:var(--text);color:var(--bg);}
+.player-note{font-size:13px;color:var(--muted);margin-top:12px;}
+
+.player-credit{font-size:12px;color:var(--muted);margin-top:8px;}
+.player-credit a{color:inherit;}
