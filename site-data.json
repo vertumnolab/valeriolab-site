@@ -1,12 +1,14 @@
 {
   "site": {
     "name": "Valerio Camporini Faggioni",
-    "role": "Composer | Soundworker",
+    "role": "Composer",
     "tagline": "Composer | Soundworker",
     "intro": "Valerio Camporini Faggioni is a composer working across film scores, theatre and sound art — always after the unexpected.",
     "domain": "https://valeriolab.com",
-    "contact_email": "aerogramma@gmail.com",
-    "imdb_url": "https://www.imdb.com/name/nm2158006/"
+    "contact_email": "valeriolab@gmail.com",
+    "imdb_url": "https://www.imdb.com/name/nm2158006/",
+    "portrait": "images/portrait.jpg",
+    "contact_email_b64": "dmFsZXJpb2xhYkBnbWFpbC5jb20="
   },
   "categories": [
     {
@@ -34,7 +36,10 @@
       "text": "Original score for Sow the Wind, directed by Danilo Caputo. Selected for the Berlinale Film Festival.",
       "color": "#dcd3c9",
       "image": "images/sow-the-wind.jpg",
-      "featured": 2
+      "featured": 2,
+      "credit": [
+        "Selected, Berlinale Film Festival"
+      ]
     },
     {
       "title": "Una Femmina - The Code of Silence",
@@ -43,7 +48,11 @@
       "text": "Original score for Una Femmina, directed by F. Costabile. Selected for the Berlinale Film Festival.",
       "color": "#d6cdd3",
       "image": "images/una-femmina.jpg",
-      "featured": 1
+      "featured": 1,
+      "credit": [
+        "Selected, Berlinale Film Festival",
+        "Best Original Score, National Jury Prize ‘Gianni Lenoci’"
+      ]
     },
     {
       "title": "Tempo d’attesa",
@@ -51,7 +60,10 @@
       "year": 2024,
       "text": "Original score for Tempo d’attesa, directed by C. Brignone. Winner of the Special Jury Award at the 41st Torino Film Festival.",
       "color": "#cdd6da",
-      "image": "images/tempo-dattesa.jpg"
+      "image": "images/tempo-dattesa.jpg",
+      "credit": [
+        "Special Jury Award, 41st Torino Film Festival"
+      ]
     },
     {
       "title": "Namai namučiai",
@@ -86,7 +98,10 @@
       "year": 2016,
       "text": "Original score for Castro by Paolo Civati. Winner of the Best Documentary award at Festival dei Popoli.",
       "color": "#cddad3",
-      "image": "images/castro.jpg"
+      "image": "images/castro.jpg",
+      "credit": [
+        "Best Documentary, Festival dei Popoli"
+      ]
     },
     {
       "title": "Cercando Itaca",
@@ -119,14 +134,6 @@
       "featured": 4
     },
     {
-      "title": "Unfolded",
-      "category": "film-scores",
-      "year": 2019,
-      "text": "Original score for Unfolded, directed by C. Picchi. Shortlisted for the David di Donatello Award.",
-      "color": "#cdd6da",
-      "image": "images/unfolded.jpg"
-    },
-    {
       "title": "In questo mondo",
       "category": "film-scores",
       "year": 2018,
@@ -134,7 +141,10 @@
       "color": "#d3dad6",
       "image": "images/in-questo-mondo.jpg",
       "focal": "60% center",
-      "featured": 6
+      "featured": 6,
+      "credit": [
+        "Best Documentary, Torino Film Festival"
+      ]
     },
     {
       "title": "In questi giorni",
@@ -143,7 +153,11 @@
       "text": "Original score for In questi giorni, directed by G. Piccioni. Venice Film Festival official selection. Soundtrack Stars Award for best original score.",
       "color": "#d6cdd3",
       "image": "images/in-questi-giorni.jpg",
-      "featured": 7
+      "featured": 7,
+      "credit": [
+        "Official selection, Venice Film Festival",
+        "Best original score, Soundtrack Stars Award"
+      ]
     },
     {
       "title": "Asino vola",
@@ -160,7 +174,10 @@
       "text": "Original score for La mezza stagione, directed by D. Caputo. Karlovy Vary official selection.",
       "color": "#cfcfcf",
       "image": "images/la-mezza-stagione.jpg",
-      "focal": "center 20%"
+      "focal": "83% center",
+      "credit": [
+        "Official selection, Karlovy Vary"
+      ]
     },
     {
       "title": "Biutiful Cauntri",
@@ -169,22 +186,42 @@
       "text": "Original score for Biutiful Cauntri, directed by E. Calabria and P. Ruggero. Best Documentary winner, Nastri d’Argento.",
       "color": "#d3d9cd",
       "image": "images/biutiful-cauntri.jpg",
-      "featured": 8
+      "featured": 8,
+      "credit": [
+        "Best Documentary, Nastri d’Argento"
+      ]
+    },
+    {
+      "title": "Sud e Magia",
+      "category": "records",
+      "year": 2019,
+      "text": "Music and Studies for ‘Semina il vento’.",
+      "image": "images/sud-e-magia.jpg",
+      "fit": "contain",
+      "color": "#d6d2c8"
     }
   ],
   "listen": {
-    "intro": "Music and recordings by Valerio Camporini Faggioni, available to stream.",
+    "intro": "Music and recordings by Valerio Camporini Faggioni.",
     "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://valeriolab.bandcamp.com"
+      },
       {
         "label": "Spotify",
         "url": "https://open.spotify.com/artist/59cUni8NBJvOt76hq7RWi7?si=FmV7W_wbSMKS4ImrXoX7_A"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@eigalabel/videos"
       },
       {
         "label": "SoundCloud",
         "url": "https://soundcloud.com/valeriolab"
       }
     ],
-    "playlist_embed": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2347417863&color=%23111111&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false",
+    "playlist_embed": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2347417863&color=%23111111&auto_play=false&hide_related=false&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false",
     "playlist_page": "https://soundcloud.com/valeriolab/sets/selected-works"
   },
   "reviews": {
@@ -258,6 +295,14 @@
   },
   "awards": [
     {
+      "recognition": "Best Original Score, Soundtrack Stars Award, Venice Film Festival",
+      "work": "In questi giorni"
+    },
+    {
+      "recognition": "Best Original Score, National Jury Prize ‘Gianni Lenoci’",
+      "work": "Una Femmina"
+    },
+    {
       "recognition": "Special Jury Award, 41st Torino Film Festival",
       "work": "Tempo d’attesa"
     },
@@ -268,10 +313,6 @@
     {
       "recognition": "Selected, Berlinale Film Festival",
       "work": "Sow the Wind"
-    },
-    {
-      "recognition": "Shortlisted, David di Donatello Award",
-      "work": "Unfolded"
     },
     {
       "recognition": "Best Documentary, Torino Film Festival",
@@ -286,16 +327,16 @@
       "work": "In questi giorni"
     },
     {
-      "recognition": "Soundtrack Stars Award, best original score",
-      "work": "In questi giorni"
-    },
-    {
       "recognition": "Official selection, Karlovy Vary",
       "work": "La mezza stagione"
     },
     {
       "recognition": "Best Documentary, Nastri d’Argento",
       "work": "Biutiful Cauntri"
+    },
+    {
+      "recognition": "Shortlisted, David di Donatello Award",
+      "work": "Unfolded"
     }
   ],
   "bio": {
@@ -312,8 +353,12 @@
         "url": "https://soundcloud.com/valeriolab"
       },
       {
+        "label": "Bandcamp",
+        "url": "https://valeriolab.bandcamp.com"
+      },
+      {
         "label": "YouTube",
-        "url": "https://www.youtube.com/@eigalabel"
+        "url": "https://www.youtube.com/@eigalabel/videos"
       },
       {
         "label": "Instagram",

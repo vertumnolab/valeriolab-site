@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var message = document.getElementById('cMessage').value;
       var subject = encodeURIComponent('Website enquiry from ' + name);
       var body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
-      window.location.href = form.dataset.mailto + '?subject=' + subject + '&body=' + body;
+      window.location.href = 'mailto:' + atob(form.dataset.m) + '?subject=' + subject + '&body=' + body;
     });
   }
 });
@@ -52,8 +52,11 @@ document.querySelectorAll('.player-box').forEach(function (box) {
   btn.addEventListener('click', function () {
     var f = document.createElement('iframe');
     f.src = box.getAttribute('data-src');
-    f.width = '100%'; f.height = '450'; f.setAttribute('allow', 'autoplay; encrypted-media'); f.setAttribute('title', 'SoundCloud playlist');
+    f.width = '100%'; f.height = box.getAttribute('data-height') || '450'; f.setAttribute('allow', 'autoplay; encrypted-media'); f.setAttribute('title', 'SoundCloud playlist');
     f.style.border = '0';
     box.innerHTML = ''; box.appendChild(f);
   });
 });
+
+// header gets a light background only once the page is scrolled (keeps the medusa's head visible at the top)
+(function(){var h=document.querySelector('header');if(!h)return;function f(){h.classList.toggle('scrolled',window.scrollY>12);}window.addEventListener('scroll',f,{passive:true});f();})();

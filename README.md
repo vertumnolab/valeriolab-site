@@ -1,4 +1,4 @@
-# Valeriolab website — v3.23 (static, multi-page, SEO/AI-agent optimized; Instrument Sans + Inter; white theme with medusa line-drawing background; 5 real projects, no placeholders)
+# Valeriolab website — v4.8 (static, multi-page, SEO/AI-agent optimized; Instrument Sans + Inter; white theme with medusa line-drawing background; 5 real projects, no placeholders)
 
 ## What changed from v1
 v1 was a single `index.html` that rendered everything — including the whole project catalog —
@@ -348,3 +348,52 @@ Python 3 with Pillow installed (`pip install pillow`) — only needed for
 
 ## v3.23
 - Domain set to https://valeriolab.com (canonical links, sitemap, share tags). Added CNAME file for GitHub Pages.
+
+## v3.24
+- Removed the "Composer | Soundworker" line under the name in the header (the homepage headline stays; role still used in metadata).
+- Reviews and Playlist headings and the record titles under Reviews: Inter semibold (Antic Didone has no bold), Reviews at page-title size.
+- Bandcamp link added to Listen and Bio (https://valeriolab.bandcamp.com).
+- Unfolded removed; Sud e Magia (Records, "Music and Studies for ‘Semina il vento’") takes its place in the order. No cover yet: it shows the colour placeholder until `images/sud-e-magia.jpg` is added.
+
+## v4.0 — new layout (from "new_website_valeriolab.pdf")
+- Homepage is one scrolling page, no medusa: name + role + nav block (Listen / bio | reviews | imdb / contact) next to the portrait, SoundCloud playlist strip (click-to-load, 166px), then "Selected works" in 3 columns. Each tile: image, title, category, festival credits/wins (`credit` list per project in site-data.json).
+- New Reviews page (reviews + Awards & selections). Awards removed from nothing else; Bio is bio + links only.
+- Listen page is now links only: Bandcamp, Spotify, YouTube, SoundCloud.
+- Sub-pages keep the medusa; header is brand + inline links (the Menu dropdown is gone).
+- `images/portrait.jpg` (315px, from the sketch supplied); `site.portrait` in site-data.json.
+
+## v4.1
+- Homepage proportions follow the Berlinale Talents profile: full-width, name on one line (sentence case), role "Composer", Explore/Online link rows, large square portrait on the right (46% width), "Send me a message" button fixed at the bottom.
+- SoundCloud playlist is now a plain iframe with SoundCloud's own embed code (no click-to-load script). `soundcloud-test.html` holds nothing but that embed, for diagnosing.
+- Portrait upscaled 3x (source was 315px); a larger original would look sharper.
+
+## v4.2
+- SoundCloud player: classic layout (visual=false), 450px tall, so the track list shows (the visual layout at 300px showed only the cover banner).
+
+- soundcloud-test.html now shows three embed variants (A/B/C) for diagnosis.
+
+## v4.3
+- Player capped at 880px wide / 360px tall; works grid uses fixed ~300px tiles (as many columns as fit, left-aligned) instead of stretching across the whole page.
+
+## v4.4
+- Player and Selected works share one centred 960px column; player sits in a bordered box (iframe stays 880px wide, centred). Works: exactly 3 tiles per row (2 on phones).
+- Explore/Online labels removed; the nav block is back to Listen / bio | reviews | imdb / contact.
+
+## v4.5
+- New portrait (full-bleed bust, 20% smaller on the page), role line 10% bigger, home nav: music | bio | reviews | imdb + contact. YouTube link -> /@eigalabel/videos. Custom favicon + header logo from medonte.gif (170x153 source, padded to square; a larger original would be crisper).
+
+## v4.6
+- Listen is now Music everywhere (music.html; listen.html is a redirect stub). Page eyebrow "Records" removed.
+- Contact: "Get in touch" removed; the e-mail address is no longer in the page text or source (stored base64 in `site.contact_email_b64`, decoded by site.js when the form is sent). If you change the address, update both `contact_email` and `contact_email_b64` (python3 -c "import base64;print(base64.b64encode(b'new@address').decode())").
+- Reviews page: eyebrow "Press and awards". Awards: two Best Original Score entries first, Unfolded last. Tile credits updated to match.
+- Brand name no longer all caps; "Send me a message" button removed; sticky header gets a light translucent background.
+- New images: Sud e Magia cover, La mezza stagione.
+
+## v4.7
+- Contact intro line removed; address now valeriolab@gmail.com (hidden, base64).
+- Homepage menu in Antic Didone.
+- Header background only appears once scrolled, so the medusa head is no longer cut at the top.
+- Tile credit lines under project titles removed (data kept in site-data.json "credit").
+
+## v4.8
+- Homepage portrait moved 10% up and 15% left (desktop only; unchanged on narrow screens).

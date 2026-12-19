@@ -81,39 +81,40 @@ def tile_image_html(p):
 
 
 def tile_html(p):
-    """Category tag only (the year is kept in the data for ordering, not displayed)."""
+    """v4: title, category, festival credits / wins (year stays internal, used for ordering)."""
     cat_label = CATEGORY_LABEL[p["category"]]
+    credits = "".join('<li>' + c + '</li>' for c in p.get("credit", []))
     return (
         '<article class="tile" data-category="' + p["category"] + '">'
         '<div class="tile-image">' + tile_image_html(p) + '</div>'
-        '<div class="tile-meta"><span class="tag">' + cat_label + '</span></div>'
         '<h3>' + didone(p["title"]) + '</h3>'
-        '<p>' + p["text"] + '</p>'
-        '</article>'
+        '<div class="tile-meta"><span class="tag">' + cat_label + '</span></div>'
+        + '</article>'
     )
 
 
-def nav_html(current):
+def nav_links(current):
     def item(href, label, key):
-        current_attr = ' aria-current="page"' if key == current else ''
-        return '<a href="' + href + '"' + current_attr + '>' + label + '</a>'
+        cur = ' aria-current="page"' if key == current else ''
+        return '<a href="' + href + '"' + cur + '>' + label + '</a>'
+    return [
+        item("music.html", "Music", "music"),
+        item("bio.html", "Bio", "bio"),
+        item("reviews.html", "Reviews", "reviews"),
+        '<a href="' + SITE["imdb_url"] + '" target="_blank" rel="noopener">IMDb ↗</a>',
+        item("contact.html", "Contact", "contact"),
+    ]
 
-    links = [item("listen.html", "Listen", "listen")]
-    links.append(item("bio.html", "Bio", "bio"))
-    links.append('<a href="' + SITE["imdb_url"] + '" target="_blank" rel="noopener">IMDb ↗</a>')
-    links.append(item("contact.html", "Contact", "contact"))
+
+def nav_html(current):
+    """Sub-page header: brand on the left, inline links on the right (the homepage has its own nav block)."""
     return (
         '<header>'
         '<a class="brand" href="index.html">'
-        '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="var(--text)"/>'
-        '<path d="M25 55 L38 40 L50 62 L62 35 L75 55" stroke="var(--bg)" stroke-width="6" fill="none" '
-        'stroke-linecap="round" stroke-linejoin="round"/></svg>'
-        '<div class="brand-name">' + NAME + '<small>' + ROLE + '</small></div>'
+        '<img class="logo-img" src="favicon-192.png" alt="" width="44" height="44">'
+        '<div class="brand-name">' + NAME + '</div>'
         '</a>'
-        '<details class="menu">'
-        '<summary>Menu <span class="chev">▾</span></summary>'
-        '<div class="dropdown">' + "".join(links) + '</div>'
-        '</details>'
+        '<nav class="topnav">' + "".join(nav_links(current)) + '</nav>'
         '</header>'
     )
 
@@ -123,8 +124,9 @@ def footer_html():
         '<footer>'
         '<span>© <span id="year">' + str(date.today().year) + '</span> ' + NAME + '</span>'
         '<div class="foot-links">'
-        '<a href="listen.html">Listen</a>'
+        '<a href="music.html">Music</a>'
         '<a href="bio.html">Bio</a>'
+        '<a href="reviews.html">Reviews</a>'
         '<a href="' + SITE["imdb_url"] + '" target="_blank" rel="noopener">IMDb</a>'
         '<a href="contact.html">Contact</a>'
         '</div>'
@@ -141,7 +143,8 @@ def head_html(title, description, canonical_path, schema_obj=None):
         '<title>' + title + '</title>',
         '<meta name="description" content="' + description + '">',
         '<link rel="canonical" href="' + canonical_url + '">',
-        '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'48\' fill=\'%23111\'/%3E%3Cpath d=\'M25 55 L38 40 L50 62 L62 35 L75 55\' stroke=\'%23fff\' stroke-width=\'6\' fill=\'none\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/%3E%3C/svg%3E">',
+        '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">',
+        '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
         '<link rel="preload" href="fonts/antic-didone-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
         '<link rel="stylesheet" href="style.css">',
         '<meta property="og:type" content="website">',
@@ -160,9 +163,9 @@ def head_html(title, description, canonical_path, schema_obj=None):
     return "\n".join(parts)
 
 
-def page_shell(head, body):
+def page_shell(head, body, body_class=""):
     return (
-        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n" + head + "\n</head>\n<body>\n"
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n" + head + "\n</head>\n<body" + (' class="' + body_class + '"' if body_class else "") + ">\n"
         + body +
         "\n<script src=\"site.js\"></script>\n</body>\n</html>\n"
     )
@@ -195,17 +198,46 @@ def person_schema():
 # ---------------------------------------------------------------
 # index.html
 # ---------------------------------------------------------------
+def player_strip_html():
+    """SoundCloud playlist, embedded directly (SoundCloud's own embed code; no script needed)."""
+    src = LISTEN.get("playlist_embed", "")
+    if not src:
+        return ""
+    page = LISTEN.get("playlist_page", "")
+    credit = ('<p class="player-credit"><a href="https://soundcloud.com/valeriolab" target="_blank" rel="noopener">Valerio Camporini Faggioni</a> · '
+              '<a href="' + page + '" target="_blank" rel="noopener">Selected Works</a> on SoundCloud</p>') if page else ""
+    return (
+        '<section class="player">'
+        '<iframe title="SoundCloud playlist: Selected Works" width="100%" height="360" scrolling="no" frameborder="no" '
+        'allow="autoplay; encrypted-media" loading="lazy" src="' + src.replace("&", "&amp;") + '"></iframe>'
+        + credit + '</section>'
+    )
+
+
 def build_index():
     all_sorted = sorted_projects(PROJECTS)
     grid = "".join(tile_html(p) for p in all_sorted)
+    portrait = SITE.get("portrait", "")
     body = (
-        nav_html("home")
-        + '<main>'
-        + '<div class="hero">'
-        + '<h1>' + SITE["tagline"] + '</h1>'
+        '<div class="home-bar"><a class="logo" href="index.html" aria-label="Home">'
+        '<img class="logo-img" src="favicon-192.png" alt="" width="44" height="44"></a></div>'
+        '<main class="home-main">'
+        '<section class="top">'
+        '<div class="id">'
+        '<h1 class="name">' + NAME + '</h1>'
+        '<p class="role">' + ROLE + '</p>'
+        '<nav class="home-nav">'
+        '<span><a href="music.html">music</a> | <a href="bio.html">bio</a> | <a href="reviews.html">reviews</a> | <a href="' + SITE["imdb_url"] + '" target="_blank" rel="noopener">imdb</a></span>'
+        '<a href="contact.html">contact</a>'
+        '</nav>'
+        '</div>'
+        + ('<img class="portrait" src="' + portrait + '" alt="Portrait of ' + NAME + '">' if portrait else '')
+        + '</section>'
+        + '<div class="column">'
+        + player_strip_html()
+        + '<section class="works"><h2>Selected works</h2>'
+        + '<div class="works-grid">' + grid + '</div></section>'
         + '</div>'
-        + '<div class="section-head"><h2>Selected Work</h2><span class="count">' + str(len(all_sorted)) + ' projects</span></div>'
-        + '<div class="grid-scroll"><div class="grid">' + grid + '</div></div>'
         + '</main>'
         + footer_html()
     )
@@ -238,51 +270,28 @@ def build_index():
         "index.html",
         schema,
     )
-    return page_shell(head, body)
+    return page_shell(head, body, "home")
 
 
 # ---------------------------------------------------------------
 # listen.html  (links out to streaming profiles; edit "listen" in site-data.json)
 # ---------------------------------------------------------------
-def player_html():
-    """Click-to-load SoundCloud playlist: nothing from SoundCloud loads (no cookies) until the visitor clicks."""
-    src = LISTEN.get("playlist_embed", "")
-    if not src:
-        return ""
-    page = LISTEN.get("playlist_page", "")
-    credit = ('<p class="player-credit"><a href="https://soundcloud.com/valeriolab" target="_blank" rel="noopener">Valerio Camporini Faggioni</a> · '
-              '<a href="' + page + '" target="_blank" rel="noopener">Selected Works</a> on SoundCloud</p>') if page else ""
-    return (
-        '<section class="player"><h2>Playlist</h2>'
-        '<div class="player-box" data-src="' + src.replace("&", "&amp;") + '">'
-        '<button type="button" class="player-btn">▶ Load SoundCloud player</button>'
-        '<p class="player-note">Loading the player connects to SoundCloud, which may set cookies.</p>'
-        '</div>' + credit + '</section>'
-    )
-
-
 def build_listen():
     links = "".join(
         '<a href="' + l["url"] + '" target="_blank" rel="noopener">' + l["label"] + ' ↗</a>' for l in LISTEN["links"]
     )
-    has_placeholder = any("PLACEHOLDER" in l["url"] or l["url"] == "#" for l in LISTEN["links"])
-    note = '<p class="contact-note">These are placeholder links — update them in site-data.json before publishing.</p>' if has_placeholder else ''
     body = (
-        nav_html("listen")
+        nav_html("music")
         + '<main><div class="page">'
         + '<a class="back-link" href="index.html">← Back to home</a>'
-        + '<div class="page-eyebrow">Records</div>'
-        + '<h1>Listen</h1>'
+        + '<h1>Music</h1>'
         + '<p class="lede">' + LISTEN["intro"] + '</p>'
         + '<div class="socials">' + links + '</div>'
-        + note
-        + player_html()
-        + reviews_html()
         + '</div></main>'
         + footer_html()
     )
     schema = {"@context": "https://schema.org", "@graph": [person_schema()]}
-    head = head_html("Listen — " + NAME, LISTEN["intro"], "listen.html", schema)
+    head = head_html("Music — " + NAME, LISTEN["intro"], "music.html", schema)
     return page_shell(head, body)
 
 
@@ -317,7 +326,34 @@ def reviews_html():
     missing = [r["outlet"] for g in REVIEWS["groups"] for r in g["items"] if not r.get("url")]
     if missing:
         print("Reviews: no link yet for -> " + ", ".join(missing))
-    return '<section class="reviews"><h2>Reviews</h2><p class="reviews-intro">' + REVIEWS["intro"] + '</p>' + groups + interviews + '</section>'
+    return '<section class="reviews"><p class="reviews-intro">' + REVIEWS["intro"] + '</p>' + groups + interviews + '</section>'
+
+
+def awards_html():
+    return (
+        '<section class="awards"><h2>Awards &amp; selections</h2><ul>'
+        + "".join('<li><span class="aw-what">' + a["recognition"] + '</span><span class="aw-work">' + a["work"] + '</span></li>' for a in AWARDS)
+        + '</ul></section>'
+    )
+
+
+def build_reviews():
+    body = (
+        nav_html("reviews")
+        + '<main><div class="page">'
+        + '<a class="back-link" href="index.html">← Back to home</a>'
+        + '<div class="page-eyebrow">Press and awards</div>'
+        + '<h1>Reviews</h1>'
+        + reviews_html()
+        + awards_html()
+        + '</div></main>'
+        + footer_html()
+    )
+    person = person_schema()
+    person["award"] = [a["recognition"] + " — " + a["work"] for a in AWARDS]  # visible on this page
+    schema = {"@context": "https://schema.org", "@graph": [person]}
+    head = head_html("Reviews & Awards — " + NAME, "Selected reviews, interviews, awards and festival selections for the work of " + NAME + ".", "reviews.html", schema)
+    return page_shell(head, body)
 
 
 # ---------------------------------------------------------------
@@ -329,11 +365,6 @@ def build_bio():
         '<a href="' + s["url"] + '" target="_blank" rel="noopener">' + s["label"] + '</a>' for s in BIO["socials"]
     )
     social_links += '<a href="' + SITE["imdb_url"] + '" target="_blank" rel="noopener">IMDb</a>'
-    awards_html = (
-        '<section class="awards"><h2>Awards &amp; selections</h2><ul>'
-        + "".join('<li><span class="aw-what">' + a["recognition"] + '</span><span class="aw-work">' + a["work"] + '</span></li>' for a in AWARDS)
-        + '</ul></section>'
-    )
     body = (
         nav_html("bio")
         + '<main><div class="page">'
@@ -356,22 +387,19 @@ def build_bio():
 # contact.html
 # ---------------------------------------------------------------
 def build_contact():
-    email = SITE["contact_email"]
+    email_b64 = SITE["contact_email_b64"]  # address is never written into the page as plain text (anti-harvesting)
     body = (
         nav_html("contact")
         + '<main><div class="page">'
         + '<a class="back-link" href="index.html">← Back to home</a>'
-        + '<div class="page-eyebrow">Get in touch</div>'
         + '<h1>Contact</h1>'
-        + '<p class="lede">For commissions, sync licensing or general enquiries, send a message below — it will open in your email app, addressed to me directly.</p>'
-        + '<form class="contact-form" id="contactForm" data-mailto="mailto:' + email + '">'
+        + '<form class="contact-form" id="contactForm" data-m="' + email_b64 + '">'
         + '<div class="field"><label for="cName">Name</label><input type="text" id="cName" name="name" required></div>'
         + '<div class="field"><label for="cEmail">Your email</label><input type="email" id="cEmail" name="email" required></div>'
         + '<div class="field"><label for="cMessage">Message</label><textarea id="cMessage" name="message" required></textarea></div>'
         + '<button type="submit" class="submit-btn">Send message</button>'
-        + '<p class="contact-note">This opens a pre-filled email in your default mail app addressed to <strong>' + email + '</strong>' + (' — update this address in site-data.json before publishing.' if 'example.com' in email else '.') + '</p>'
         + '</form>'
-        + '<noscript><p class="direct-email">JavaScript is off — email directly: <a href="mailto:' + email + '">' + email + '</a></p></noscript>'
+        + '<noscript><p class="contact-note">Please enable JavaScript to use the contact form.</p></noscript>'
         + '</div></main>'
         + footer_html()
     )
@@ -398,16 +426,18 @@ def build_robots():
 # ---------------------------------------------------------------
 def main():
     pages = {"index.html": build_index()}
-    pages["listen.html"] = build_listen()
+    pages["music.html"] = build_listen()
     pages["bio.html"] = build_bio()
+    pages["reviews.html"] = build_reviews()
     pages["contact.html"] = build_contact()
 
+    pages_extra = {"listen.html": '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="' + DOMAIN + '/music.html"><meta http-equiv="refresh" content="0; url=music.html"></head><body><a href="music.html">Music</a></body></html>'}
     # category pages were retired in v3.11 — remove stale copies from older builds
-    for old in ["soundtracks.html", "film-scores.html", "theatre.html", "sound-art.html", "music.html", "reviews.html"]:
+    for old in ["soundtracks.html", "film-scores.html", "theatre.html", "sound-art.html", "music.html"]:
         if os.path.exists(old):
             os.remove(old)
 
-    for name, html in pages.items():
+    for name, html in list(pages.items()) + list(pages_extra.items()):
         with open(name, "w", encoding="utf-8") as f:
             f.write(html)
 
